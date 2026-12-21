@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Biblioteca de Babel</title>
+  <meta name="description" content="Una biblioteca infinita en 3D donde ya está escrito cada libro posible. Escribe una frase y encuentra el libro y la página exactos donde existe.">
+  <meta name="theme-color" content="#0b0908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La Biblioteca de Babel">
+  <meta property="og:description" content="Cada libro posible ya está escrito. Escribe una frase y encuentra el libro y la página donde existe.">
+  <meta property="og:image" content="%VITE_SITE_URL%/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <canvas id="scene" data-i18n-label="canvas" aria-label="Galería hexagonal de la biblioteca. Arrastra para mirar alrededor y toca un libro para leerlo."></canvas>
+
+  <header>
+    <h1 data-i18n="title">La Biblioteca de Babel</h1>
+    <p data-i18n="lede">Aquí está escrito cada libro posible. Escribe una frase y te llevo al estante donde ya existe.</p>
+    <p class="where"><span data-i18n="where">Hexágono</span> <span id="hex"></span></p>
+  </header>
+
+  <div class="corner">
+    <button id="lang" type="button" class="quiet" data-i18n="lang">English</button>
+    <p data-i18n="hint">Arrastra para mirar alrededor. Toca un libro para leerlo.</p>
+  </div>
+
+  <nav data-i18n-label="nav" aria-label="Moverse por la biblioteca">
+    <button id="up" type="button" data-i18n="up">Subir un piso</button>
+    <button id="find" type="button" class="primary" data-i18n="find">Buscar una frase</button>
+    <button id="down" type="button" data-i18n="down">Bajar un piso</button>
+    <button id="random" type="button" data-i18n="random">Hexágono al azar</button>
+  </nav>
+
+  <footer>
+    <span data-i18n="credit">Inspirada en el cuento de Jorge Luis Borges.</span>
+    <a href="https://github.com/ulaxir/babel" data-i18n="code">Código</a>
+  </footer>
+
+  <div id="tip" hidden></div>
+
+  <div id="loading">
+    <p id="loading-text" data-i18n="loading">Encendiendo las lámparas</p>
+    <div class="track"><div id="bar"></div></div>
+  </div>
+
+  <dialog id="reader" aria-labelledby="rTitle">
+    <div class="head">
+      <div>
+        <h2 id="rTitle"></h2>
+        <p id="rWhere"></p>
+      </div>
+      <button id="rclose" type="button" data-i18n="close">Cerrar</button>
+    </div>
+    <pre id="page" tabindex="0" data-i18n-label="pageText"></pre>
+    <div class="row">
+      <button id="prev" type="button" data-i18n="prev">Anterior</button>
+      <label><span data-i18n="page">Página</span> <input id="pnum" type="number" min="1" max="410" inputmode="numeric"> <span data-i18n="of">de 410</span></label>
+      <button id="next" type="button" data-i18n="next">Siguiente</button>
+      <button id="rand" type="button" data-i18n="randPage">Página al azar</button>
+      <button id="share" type="button" data-i18n="copyLink">Copiar enlace</button>
+      <button id="copy" type="button" data-i18n="copyPage">Copiar texto</button>
+      <span id="status" role="status"></span>
+    </div>
+  </dialog>
+
+  <dialog id="search" aria-labelledby="sTitle">
+    <form id="sform">
+      <div class="head">
+        <h2 id="sTitle" data-i18n="searchTitle">Busca una frase</h2>
+        <button id="sclose" type="button" data-i18n="close">Cerrar</button>
+      </div>
+      <p data-i18n="searchLede">Tu nombre, un verso, un secreto. Algún libro de la biblioteca ya lo contiene, letra por letra.</p>
+      <label class="field" for="q" data-i18n="yourText">Tu texto</label>
+      <textarea id="q" rows="4" maxlength="3200" data-i18n-placeholder="placeholder"></textarea>
+      <p id="norm" role="status"></p>
+      <fieldset>
+        <legend data-i18n="howFind">Cómo quieres encontrarlo</legend>
+        <label><input type="radio" name="mode" value="noise" checked> <span data-i18n="noise">Entre letras al azar</span></label>
+        <label><input type="radio" name="mode" value="blank"> <span data-i18n="blank">Solo, en una página en blanco</span></label>
+      </fieldset>
+      <button type="submit" class="primary" data-i18n="search">Buscar</button>
+      <div id="result" role="status" hidden></div>
+    </form>
+  </dialog>
+
+  <noscript>Esta web necesita JavaScript. This site needs JavaScript.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
